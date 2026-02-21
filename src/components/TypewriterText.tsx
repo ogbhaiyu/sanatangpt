@@ -26,10 +26,16 @@ export default function TypewriterText({ content, isStreaming }: TypewriterTextP
             const timeout = setTimeout(() => {
                 // Determine how many characters to reveal based on backlog
                 const backlog = content.length - currentIndex;
-                const charsToReveal = Math.max(1, Math.floor(backlog / 4)); // Reveal in chunks if backlogged
+
+                // Adjust reveal logic for a soothing, slow stream. 
+                // Only rush if the backlog is extremely large to prevent freezing, 
+                // otherwise reveal 1 character at a time.
+                const charsToReveal = backlog > 150
+                    ? Math.max(1, Math.floor(backlog / 10))
+                    : 1;
 
                 setDisplayedContent(content.substring(0, currentIndex + charsToReveal));
-            }, 15); // Very fast, smooth interval
+            }, 30); // Increased interval delay for a softer, unhurried flow
 
             return () => clearTimeout(timeout);
         }
