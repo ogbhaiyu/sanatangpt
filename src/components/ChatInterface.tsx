@@ -127,7 +127,7 @@ export default function ChatInterface() {
     };
 
     return (
-        <div className="flex-1 flex flex-col h-screen bg-background relative">
+        <div className="flex-1 flex flex-col h-[100dvh] bg-background relative w-full overflow-hidden">
             {/* Subtle background glow */}
             <div className="pointer-events-none absolute inset-0">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full bg-gold/[0.02] blur-[120px]" />

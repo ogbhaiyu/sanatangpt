@@ -15,7 +15,7 @@ function AppContent() {
 
   if (loading) {
     return (
-      <div className="h-screen flex items-center justify-center bg-background">
+      <div className="h-[100dvh] flex items-center justify-center bg-background w-full">
         <div className="flex flex-col items-center gap-4">
           <div className="w-8 h-8 border-2 border-gold/30 border-t-gold rounded-full animate-spin" />
           <p className="text-text-muted text-sm">Loading...</p>
@@ -35,7 +35,7 @@ function AppContent() {
 
   return (
     <ChatProvider>
-      <div className="flex h-screen bg-background overflow-hidden relative">
+      <div className="flex h-[100dvh] bg-background overflow-hidden relative w-full w-screen">
         <Sidebar />
         <ChatInterface />
       </div>

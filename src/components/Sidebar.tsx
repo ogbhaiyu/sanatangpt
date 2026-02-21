@@ -62,20 +62,35 @@ export default function Sidebar() {
 
     return (
         <>
-            {/* Mobile toggle */}
-            <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="fixed top-4 left-4 z-50 md:hidden w-10 h-10 rounded-xl bg-surface border border-white/[0.06]
-                   flex items-center justify-center text-text-muted hover:text-text transition-colors cursor-pointer"
-            >
-                {isOpen ? <PanelLeftClose className="w-5 h-5" /> : <PanelLeft className="w-5 h-5" />}
-            </button>
+            {/* Mobile toggle - Only show when sidebar is closed */}
+            {!isOpen && (
+                <button
+                    onClick={() => setIsOpen(true)}
+                    className="fixed top-4 left-4 z-30 md:hidden w-10 h-10 rounded-xl bg-surface border border-white/[0.06]
+                       flex items-center justify-center text-text-muted hover:text-text transition-colors cursor-pointer"
+                >
+                    <PanelLeft className="w-5 h-5" />
+                </button>
+            )}
+
+            {/* Mobile Backdrop */}
+            <AnimatePresence>
+                {isOpen && (
+                    <motion.div
+                        className="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 md:hidden"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={() => setIsOpen(false)}
+                    />
+                )}
+            </AnimatePresence>
 
             {/* Sidebar */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.aside
-                        className="fixed md:relative z-40 h-screen w-[280px] flex-shrink-0 bg-[#0F0F0F] border-r border-white/[0.04]
+                        className="fixed inset-y-0 left-0 md:relative z-40 h-[100dvh] w-[280px] flex-shrink-0 bg-[#0F0F0F] border-r border-white/[0.04]
                        flex flex-col"
                         initial={{ x: -280, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
@@ -89,7 +104,7 @@ export default function Sidebar() {
                             </div>
                             <button
                                 onClick={() => setIsOpen(false)}
-                                className="hidden md:flex w-8 h-8 rounded-lg items-center justify-center
+                                className="w-8 h-8 rounded-lg flex items-center justify-center
                            text-text-muted hover:text-text hover:bg-surface transition-all cursor-pointer"
                             >
                                 <PanelLeftClose className="w-4 h-4" />
@@ -125,8 +140,8 @@ export default function Sidebar() {
                                                 onMouseEnter={() => setHoveredId(conv.id)}
                                                 onMouseLeave={() => setHoveredId(null)}
                                                 className={`flex items-center gap-2 px-3 py-2.5 rounded-lg cursor-pointer transition-all duration-200 group ${activeConversationId === conv.id
-                                                    ? "bg-gold/[0.08] text-text"
-                                                    : "text-text-muted hover:bg-surface hover:text-text"
+                                                    ? "bg-gold/[0.12] text-text border border-gold/20 shadow-[0_0_10px_rgba(212,175,55,0.05)]"
+                                                    : "text-text-muted hover:bg-surface-light border border-transparent hover:border-white/[0.04] hover:text-text"
                                                     }`}
                                             >
                                                 <MessageSquare className="w-3.5 h-3.5 flex-shrink-0 opacity-40" />

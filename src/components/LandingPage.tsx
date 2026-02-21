@@ -58,7 +58,7 @@ export default function LandingPage({ onStartChat }: LandingPageProps) {
                     </div>
                     <button
                         onClick={onStartChat}
-                        className="px-5 py-2 rounded-full bg-gold/10 border border-gold/20 text-gold text-sm font-medium hover:bg-gold/20 transition-all cursor-pointer"
+                        className="px-6 py-2.5 rounded-full bg-gold/10 border border-gold/40 text-gold text-sm font-medium hover:bg-gold/20 hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition-all cursor-pointer"
                     >
                         Sign In
                     </button>
@@ -75,7 +75,7 @@ export default function LandingPage({ onStartChat }: LandingPageProps) {
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 1 }}
                     >
-                        <span className="inline-block px-4 py-1.5 rounded-full bg-gold/5 border border-gold/10 text-gold/80 text-xs font-medium tracking-widest uppercase mb-6">
+                        <span className="inline-block px-5 py-2 rounded-full bg-gold/5 border border-gold/10 text-gold/90 text-xs font-bold tracking-widest uppercase mb-8 shadow-[0_0_20px_rgba(212,175,55,0.1)]">
                             Ancient Wisdom · Modern Soul
                         </span>
                         <h1 className="font-display text-5xl md:text-7xl font-bold mb-8 text-gold-gradient leading-tight">
@@ -93,7 +93,7 @@ export default function LandingPage({ onStartChat }: LandingPageProps) {
                             </button>
                             <a
                                 href="#features"
-                                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-surface border border-white/[0.08] text-text font-medium text-lg hover:bg-surface-light transition-all flex items-center justify-center gap-2"
+                                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-surface border border-white/[0.15] text-text font-medium text-lg hover:bg-surface-light hover:border-gold/30 transition-all flex items-center justify-center gap-2"
                             >
                                 Learn More
                             </a>

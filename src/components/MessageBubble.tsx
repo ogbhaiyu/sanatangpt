@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Bot, User } from "lucide-react";
 
-import ReactMarkdown from "react-markdown";
+import TypewriterText from "./TypewriterText";
 
 interface MessageBubbleProps {
     role: "user" | "assistant";
@@ -16,44 +16,43 @@ export default function MessageBubble({ role, content, isStreaming }: MessageBub
 
     return (
         <motion.div
-            className={`flex gap-3 max-w-3xl mx-auto w-full px-4 ${isUser ? "flex-row-reverse" : "flex-row"
-                }`}
+            className={`flex gap-5 max-w-3xl mx-auto w-full px-4 mb-8 ${isUser ? "flex-row-reverse opacity-80" : "flex-row"}`}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
         >
-            {/* Avatar */}
-            <div
-                className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center mt-1 ${isUser
-                    ? "bg-gold/20 text-gold"
-                    : "bg-surface-light border border-gold/10 text-gold shadow-lg shadow-gold/5"
-                    }`}
-            >
-                {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
-            </div>
-
-            {/* Message */}
-            <div className={`flex-1 flex ${isUser ? "justify-end" : "justify-start"}`}>
-                <div
-                    className={`rounded-2xl px-5 py-3.5 text-[15px] leading-relaxed max-w-[90%] md:max-w-[85%] ${isUser
-                        ? "bg-gold/15 text-text border border-gold/10 rounded-tr-sm text-left"
-                        : "bg-surface text-text border border-white/[0.04] rounded-tl-sm shadow-xl"
-                        }`}
-                >
-                    <div className="message-content prose-invert prose-sm max-w-none">
-                        <ReactMarkdown>
-                            {content}
-                        </ReactMarkdown>
-                    </div>
-                    {isStreaming && (
-                        <motion.span
-                            className="inline-block w-1.5 h-4 bg-gold/60 ml-1 rounded-sm align-middle"
-                            animate={{ opacity: [1, 0] }}
-                            transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut" }}
-                        />
-                    )}
+            {/* Avatar only for AI to maintain focus */}
+            {!isUser && (
+                <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center mt-1 bg-surface-light border border-gold/20 text-gold shadow-[0_0_15px_rgba(212,175,55,0.1)]">
+                    <Bot className="w-5 h-5" />
                 </div>
-            </div>
+            )}
+
+            {/* Message Layout */}
+            {isUser ? (
+                // USER MESSAGE: Subtle and discrete right-aligned bubble
+                <div className="flex-1 flex justify-end">
+                    <div className="rounded-2xl px-5 py-3 text-[14px] leading-relaxed max-w-[85%] bg-surface-light border border-white/[0.04] text-text-muted/80 rounded-tr-sm text-left shadow-lg">
+                        <div className="whitespace-pre-wrap">{content}</div>
+                    </div>
+                </div>
+            ) : (
+                // AI MESSAGE: Elegant, scriptural text reading beautifully across the canvas without a bounding bubble
+                <div className="flex-1 flex justify-start">
+                    <div className="py-2 text-[17px] leading-[1.9] max-w-[95%] text-gold/85">
+                        <div className="message-content break-words font-display tracking-wide">
+                            <TypewriterText content={content} isStreaming={isStreaming} />
+                        </div>
+                        {isStreaming && (
+                            <motion.span
+                                className="inline-block w-2 h-2 rounded-full bg-gold/50 ml-2 align-middle shadow-[0_0_8px_rgba(212,175,55,0.4)]"
+                                animate={{ opacity: [0.3, 1, 0.3], scale: [0.9, 1.1, 0.9] }}
+                                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                            />
+                        )}
+                    </div>
+                </div>
+            )}
         </motion.div>
     );
 }
